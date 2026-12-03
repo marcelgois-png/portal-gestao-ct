@@ -247,7 +247,7 @@ a.lc:hover,button.lc:hover{border-color:var(--sc);box-shadow:0 3px 10px rgba(40,
 .lc-go .ic{width:14px;height:14px}
 .tipo{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--texto-3)}
 .pill{display:inline-block;font-size:11px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.p-az{background:#E3E9EE;color:var(--petroleo)} .p-tc{background:#F6E0D8;color:#9a3a24} .p-vi{background:#F2DEE1;color:var(--vinho)} .p-cz{background:#EDEFF1;color:var(--texto-2)} .p-vd{background:#DAF0DF;color:#17603A} .p-am{background:#FBEFC6;color:#6B4E00} .p-in{background:#fff;color:var(--petroleo);box-shadow:inset 0 0 0 1.3px var(--petroleo)}
+.p-az{background:#E3E9EE;color:var(--petroleo)} .p-tc{background:#F6E0D8;color:#9a3a24} .p-vi{background:#F2DEE1;color:var(--vinho)} .p-cz{background:#EDEFF1;color:var(--texto-2)} .p-vd{background:#DAF0DF;color:#17603A} .p-am{background:#FBEFC6;color:#6B4E00} .p-ext{background:#fff;color:#6B4E00;box-shadow:inset 0 0 0 1.3px #C9A227} .p-in{background:#fff;color:var(--petroleo);box-shadow:inset 0 0 0 1.3px var(--petroleo)}
 
 /* caixas de leitura */
 .owlbox{display:flex;gap:18px;align-items:center;padding:0;background:none!important}
@@ -636,6 +636,7 @@ ul.ck li .ic{color:var(--terracota);margin-top:2px}
             <div class="leg">
               <div><span class="pill p-vd">No ar</span> existe e funciona.</div>
               <div><span class="pill p-am">Power BI</span> funciona e será refeito no padrão do CT.</div>
+              <div><span class="pill p-ext">Power BI da UFPB</span> painel externo, mantido pela UFPB; o CT não vai refazê-lo.</div>
               <div><span class="pill p-cz">A criar</span> ainda não existe.</div>
               <div><span class="pill p-in">Link a informar</span> existe, mas a Direção ainda vai indicar o endereço.</div>
               <div><span class="pill p-vi">Link a confirmar</span> o link do site não leva ao sistema.</div>
@@ -982,7 +983,7 @@ const SECOES=[
   {t:"Conhecer os egressos",cor:"#34507D",q:"Para onde vão os formados do CT?",
    tx:"O <b>SAEGO</b> é o sistema de acompanhamento de egressos da UFPB, mantido pelo LEMA. É a fonte para saber o que acontece com quem se forma no CT.",
    entrega:"o retorno de quem se formou",itens:[
-   {id:"saego",ic:"pessoa",tipo:"Sistema",sit:"ar",titulo:"SAEGO",desc:"Sistema de Acompanhamento de Egressos da UFPB, do LEMA.",url:"https://lema.ufpb.br/saego/"}
+   {id:"saego",ic:"pessoa",tipo:"Sistema",sit:"ar",extra:"Power BI da UFPB",titulo:"SAEGO",desc:"Sistema de Acompanhamento de Egressos da UFPB, do LEMA.",url:"https://lema.ufpb.br/saego/"}
   ]}
  ],
  leitura:{c:"ob-blue",owl:2,h:"Do curso ao egresso",tx:"<b>A gestão acadêmica começa na oferta e termina no egresso.</b> Os departamentos e as coordenações organizam o ensino; o SIGMA e o painel de estudantes mostram como ele anda; o SAEGO acompanha quem já se formou."}},
@@ -1071,7 +1072,7 @@ function cartaoImg(it,mini,comSecao){
   const orig=origem(it), destino=it.rota?"no portal":(it.url?dominio(it.url):(st.sem||st.t));
   return `<${tag} class="sis-card${mini?" mini":""}${it.rota||it.url?"":" sem"}" data-id="${it.id}" data-sit="${it.sit}" data-cor="${cor}" ${attrs} title="${esc(it.tipo+": "+it.titulo+". "+it.desc)}">
     <span class="sis-img" aria-hidden="true"><span class="sis-marca">${ic}<b>${esc(nome)}</b></span><span class="sis-fundo">${ic}</span></span>
-    <span class="sis-tags"><span class="sis-tag">${it.tipo}</span><span class="pill ${st.c}">${st.t}</span></span>
+    <span class="sis-tags"><span class="sis-tag">${it.tipo}</span><span class="pill ${st.c}">${st.t}</span>${it.extra?`<span class="pill p-ext">${esc(it.extra)}</span>`:""}</span>
     <span class="sis-t">${esc(mini&&it.curto?it.curto:it.titulo)}</span>${mini?"":`<span class="sis-d">${comSecao?"<b>"+SEC_DE[it.id].titulo+"</b> · ":""}${it.desc}</span>`}
     <span class="sis-ir">${esc(destino)} ${orig?ico(SETA_ORIG[orig]):""}</span>
   </${tag}>`;
