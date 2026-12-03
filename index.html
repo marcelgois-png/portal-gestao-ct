@@ -538,18 +538,21 @@ ul.ck li .ic{color:var(--terracota);margin-top:2px}
   details.ac>summary{flex-wrap:wrap} details.ac .nome{flex-basis:calc(100% - 30px)} details.ac .meta{margin-left:26px}
   .ac-corpo{padding-left:12px} table.cm thead{display:none} table.cm td{display:block;width:auto!important;padding:6px 0} table.cm td:first-child{border-bottom:0;padding-bottom:0}
 }
-/* computador: sem zoom forçado; os tamanhos são ajustados aqui, para caberem cinco cartões por linha num notebook */
+/* computador: sem zoom forçado; cartões e textos ajustados aqui para manter a densidade da v64 (cinco colunas num notebook com escala de 150%) */
 @media (min-width:821px){
   .tabwrap{max-height:min(72vh,650px)}
-  .sis-grade,.fx-passo{grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr))}
-  .sis-grade{gap:20px} .fx-passo{column-gap:20px} .fx-cards{gap:20px}
-  .sis-card{gap:9px;padding:14px 14px 16px;border-radius:16px}
-  .sis-img,.passo .sis-img,.base .sis-img,.cards .sis-img{height:118px}
-  .sis-marca{left:18px;right:20px} .sis-marca .ic{width:30px;height:30px}
-  .sis-marca b,.passo .sis-marca b,.cards .sis-marca b{font-size:20px}
-  .sis-fundo .ic{width:160px;height:160px}
-  .sis-t{font-size:17px} .sis-d{font-size:14px;line-height:1.5}
+  .sis-grade,.fx-passo{grid-template-columns:repeat(auto-fill,minmax(min(100%,208px),1fr))}
+  .sis-grade{gap:16px} .fx-passo{column-gap:16px;padding-right:16px} .fx-cards{gap:16px;padding:16px 0}
+  .fx-esq{padding:16px 0 16px 16px} .fx-q{font-size:14.5px} .fx-tx{font-size:13.5px;line-height:1.5}
+  .sis-card{gap:8px;padding:12px 12px 14px;border-radius:14px}
+  .sis-img,.passo .sis-img,.base .sis-img,.cards .sis-img{height:112px;margin-bottom:4px}
+  .sis-marca{left:16px;right:16px;gap:8px} .sis-marca .ic{width:26px;height:26px}
+  .sis-marca b,.passo .sis-marca b,.cards .sis-marca b{font-size:19px}
+  .sis-fundo .ic{width:150px;height:150px}
+  .sis-tag{font-size:12px;padding:4px 10px}
+  .sis-t{font-size:16px} .sis-d{font-size:13.5px;line-height:1.5} .sis-ir{font-size:12px}
   .hero .bub,.owlbox .t{font-size:17px}
+  .item{padding:0 10px;font-size:14px;gap:7px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
